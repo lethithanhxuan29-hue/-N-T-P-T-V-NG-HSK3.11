@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>看来我没办法解决这个问题 · HSK3 Bài 11 — Phiếu ôn tập</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root{
+  --office:#3f5f8a;
+  --office-deep:#2b4468;
+  --amber:#e8923a;
+  --amber-deep:#bd6e1b;
+  --paper:#f5f3ec;
+  --paper2:#e5e1d0;
+  --ink:#232830;
+  --ink-soft:#5b6270;
+  --white:#fffffb;
+  --wrong:#b23f33;
+  --ok:#357a4a;
+  --radius:14px;
+  --shadow: 0 4px 18px rgba(30,45,75,0.13);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 10% 6%, rgba(232,146,58,0.14), transparent 40%),
+    radial-gradient(circle at 92% 8%, rgba(43,68,104,0.15), transparent 38%),
+    var(--paper);
+  color:var(--ink);
+  font-family:'Be Vietnam Pro', system-ui, sans-serif;
+  line-height:1.6;
+  padding-bottom:60px;
+}
+.zh{ font-family:'Noto Serif SC', serif; }
+
+.top-brand{ text-align:center; background:var(--amber); color:var(--office-deep); font-weight:800; font-size:13px; letter-spacing:1px; padding:7px 10px; }
+
+.hero{ position:relative; overflow:hidden; background: linear-gradient(180deg, var(--office-deep) 0%, var(--office) 55%, #6988b3 100%); color:var(--white); padding:38px 20px 46px; text-align:center; border-bottom:6px solid var(--amber); }
+.hero .icon-row{ font-size:24px; margin-bottom:10px; }
+.hero .eyebrow{ font-size:13px; letter-spacing:3px; text-transform:uppercase; color:#fbd9b3; font-weight:600; margin-bottom:10px; }
+.hero h1{ font-family:'Noto Serif SC', serif; font-size:clamp(24px,5vw,42px); margin:0 0 6px; font-weight:900; letter-spacing:1px; text-shadow:0 3px 10px rgba(0,0,0,0.22); }
+.hero p.sub{ margin:0; font-size:15px; color:#e6ecf5; font-weight:500; }
+
+.toolbar{ position:sticky; top:0; z-index:50; background:rgba(245,243,236,0.96); backdrop-filter:blur(6px); border-bottom:2px solid var(--amber); padding:10px 16px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; box-shadow:0 2px 10px rgba(30,45,75,0.08); }
+.timer-box{ display:flex; align-items:center; gap:8px; font-weight:700; color:var(--office-deep); }
+.timer-box .clock-icon{ font-size:18px; }
+#timeDisplay{ font-variant-numeric:tabular-nums; font-size:20px; min-width:64px; }
+.progress-wrap{ flex:1; min-width:150px; }
+.progress-track{ background:var(--paper2); border-radius:20px; height:10px; overflow:hidden; border:1px solid var(--amber); }
+.progress-fill{ height:100%; background:linear-gradient(90deg,var(--office),var(--amber)); width:100%; transition:width 1s linear, background 0.4s; }
+.answered-count{ font-size:12.5px; color:var(--ink-soft); white-space:nowrap; }
+.btn{ border:none; cursor:pointer; font-family:inherit; font-weight:700; padding:9px 18px; border-radius:30px; font-size:14px; transition:transform 0.15s, box-shadow 0.15s; }
+.btn:hover{ transform:translateY(-2px); }
+.btn-submit{ background:var(--amber-deep); color:var(--white); box-shadow:0 3px 10px rgba(189,110,27,0.35); }
+.btn-reset{ background:var(--white); color:var(--office-deep); border:2px solid var(--office); display:none; }
+
+.wrap{ max-width:960px; margin:0 auto; padding:0 18px; }
+.section{ margin-top:46px; }
+.section-title{ display:flex; align-items:baseline; gap:12px; margin-bottom:18px; }
+.section-title .num{ font-family:'Noto Serif SC',serif; font-weight:900; font-size:28px; color:var(--amber-deep); }
+.section-title h2{ font-family:'Noto Serif SC',serif; font-size:24px; margin:0; color:var(--office-deep); }
+.section-title .zh-tag{ font-size:14px; color:var(--ink-soft); font-weight:500; }
+.divider{ height:2px; background:linear-gradient(90deg,var(--amber),transparent); margin:6px 0 20px; border-radius:2px; }
+
+.vocab-group{ margin:26px 0 12px; font-weight:800; color:var(--office-deep); font-size:15px; display:flex; align-items:center; gap:10px; }
+.vocab-group::after{ content:''; flex:1; height:1px; background:var(--paper2); }
+.vocab-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(245px,1fr)); gap:14px; }
+.vcard{ background:var(--white); border-left:5px solid var(--office); border-radius:var(--radius); padding:14px 16px; box-shadow:var(--shadow); transition:transform 0.15s, box-shadow 0.15s; }
+.vcard:hover{ transform:translateY(-3px); box-shadow:0 8px 20px rgba(30,45,75,0.17); }
+.vcard .head{ display:flex; align-items:baseline; gap:10px; margin-bottom:4px; flex-wrap:wrap;}
+.vcard .hanzi{ font-family:'Noto Serif SC',serif; font-size:25px; font-weight:700; color:var(--ink); }
+.vcard .pinyin{ font-style:italic; color:var(--amber-deep); font-weight:600; font-size:13.5px; }
+.vcard .meaning{ font-weight:700; color:var(--office-deep); margin-bottom:8px; font-size:14.5px; }
+.vcard .example{ font-size:13px; color:var(--ink-soft); border-top:1px dashed var(--paper2); padding-top:8px; }
+.vcard .example .ex-zh{ font-family:'Noto Serif SC',serif; color:var(--ink); display:block; margin-bottom:2px; }
+.vcard .example .ex-vi{ font-style:italic; display:block; }
+
+.passage-box{ background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px 24px; max-height:500px; overflow-y:auto; border:1px solid var(--paper2); }
+.passage-box::-webkit-scrollbar{ width:9px; }
+.passage-box::-webkit-scrollbar-thumb{ background:var(--amber); border-radius:10px; }
+.passage-box h3{ font-family:'Noto Serif SC',serif; color:var(--office-deep); font-size:16px; margin:22px 0 8px; }
+.passage-box h3:first-child{ margin-top:0; }
+.passage-box p{ margin:0 0 10px; font-family:'Noto Serif SC',serif; font-size:16.5px; color:var(--ink); }
+.passage-box p .speaker{ color:var(--amber-deep); font-weight:700; }
+.passage-box p.scene{ color:var(--ink-soft); font-size:15px; font-style:italic; }
+.passage-box p.narrative{ text-indent:2em; }
+
+.recorder-bar{ display:flex; align-items:center; gap:10px; margin:2px 0 22px; padding:9px 13px; background:var(--paper); border-radius:10px; flex-wrap:wrap; border:1px solid var(--paper2); }
+.rec-btn{ border:none; cursor:pointer; background:var(--office-deep); color:var(--white); font-weight:700; padding:7px 15px; border-radius:20px; font-size:13px; transition:background 0.15s, transform 0.15s; }
+.rec-btn:hover{ transform:translateY(-1px); }
+.rec-btn.recording{ background:var(--wrong); animation:recPulse 1.1s ease-in-out infinite; }
+@keyframes recPulse{ 0%,100%{ opacity:1; } 50%{ opacity:0.55; } }
+.rec-status{ font-size:12.5px; color:var(--ink-soft); flex:1; min-width:120px; }
+.rec-audio{ height:32px; max-width:220px; }
+
+.qblock{ background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px 18px; margin-bottom:14px; border:1px solid var(--paper2); transition:box-shadow 0.2s, border-color 0.2s; }
+.qblock .qtext{ font-weight:600; margin-bottom:10px; color:var(--ink); }
+.qblock .qtext .zhq{ font-family:'Noto Serif SC',serif; font-size:16.5px; }
+.qnum{ color:var(--amber-deep); font-weight:800; margin-right:6px; }
+.options{ display:grid; gap:8px; }
+.option{ display:flex; align-items:center; gap:9px; padding:9px 12px; border-radius:10px; background:var(--paper); border:1.5px solid var(--paper2); cursor:pointer; font-size:14.5px; transition:background 0.15s, border-color 0.15s; }
+.option:hover{ border-color:var(--amber); }
+.option input{ accent-color:var(--office-deep); width:16px; height:16px; flex-shrink:0; }
+.option .otext .zh{ font-family:'Noto Serif SC',serif; }
+.option.chosen{ border-color:var(--amber); background:#fae2c4; }
+.option.ans-correct{ background:#dcefdf; border-color:var(--ok); }
+.option.ans-wrong{ background:#f8dad5; border-color:var(--wrong); }
+.text-input{ width:100%; padding:10px 12px; border-radius:10px; border:1.5px solid var(--paper2); font-family:inherit; font-size:14.5px; background:var(--paper); }
+.text-input:focus{ outline:none; border-color:var(--amber); }
+.qblock.graded-correct{ border-color:var(--ok); box-shadow:0 0 0 2px rgba(53,122,74,0.25); }
+.qblock.graded-wrong{ border-color:var(--wrong); box-shadow:0 0 0 2px rgba(178,63,51,0.25); }
+.reveal{ margin-top:10px; font-size:13.5px; padding:9px 12px; border-radius:8px; background:#e8edf5; color:var(--office-deep); display:none; border-left:4px solid var(--ok); }
+.reveal.show{ display:block; }
+.reveal b{ color:var(--amber-deep); }
+
+.score-panel{ display:none; background:linear-gradient(135deg,var(--office-deep),var(--office)); color:var(--white); border-radius:var(--radius); padding:24px 26px; box-shadow:var(--shadow); margin-top:20px; text-align:center; }
+.score-panel.show{ display:block; }
+.score-panel .big{ font-family:'Noto Serif SC',serif; font-size:44px; font-weight:900; color:#fbd9b3; }
+.score-panel .sub-scores{ display:flex; justify-content:center; gap:26px; margin:14px 0; flex-wrap:wrap; font-size:14px; }
+.score-panel .sub-scores div{ background:rgba(255,255,255,0.16); padding:8px 16px; border-radius:10px; }
+.score-panel .msg{ font-size:15px; margin-top:8px; color:#e6ecf5; }
+
+footer.credit{ text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:50px; }
+footer.credit .brand{ display:block; margin-top:6px; font-weight:700; color:var(--office-deep); letter-spacing:0.5px; }
+
+@media (max-width:640px){
+  .hero h1{ font-size:22px; }
+  .toolbar{ gap:10px; padding:8px 12px; }
+  .vocab-grid{ grid-template-columns:1fr; }
+  .passage-box{ padding:16px 14px; max-height:440px; }
+  .section-title h2{ font-size:20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="top-brand">TIẾNG TRUNG NHẬT MINH - 0399916256</div>
+<div class="hero">
+  <div class="icon-row">💼💻📧🏙️</div>
+  <div class="eyebrow">HSK 3 · 第十一课</div>
+  <h1 class="zh">看来我没办法解决这个问题</h1>
+  <p class="sub">Phiếu ôn tập từ vựng &amp; bài khóa — Bài 11 · 28 từ vựng · 4 bài khóa · 30 câu bài tập</p>
+</div>
+
+<div class="toolbar">
+  <div class="timer-box"><span class="clock-icon">⏱</span><span id="timeDisplay">15:00</span></div>
+  <div class="progress-wrap">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+  <div class="answered-count" id="answeredCount">Đã trả lời: 0/30</div>
+  <button class="btn btn-submit" id="submitBtn">Nộp bài</button>
+  <button class="btn btn-reset" id="resetBtn">Làm lại</button>
+</div>
+
+<div class="wrap">
+
+  <div class="section" id="vocab-section">
+    <div class="section-title"><span class="num">01</span><h2>Từ vựng</h2><span class="zh-tag zh">生词</span></div>
+    <div class="divider"></div>
+    <div id="vocabContainer"></div>
+  </div>
+
+  <div class="section" id="text-section">
+    <div class="section-title"><span class="num">02</span><h2>Bài khóa</h2><span class="zh-tag zh">课文 · 用来练习口语</span></div>
+    <div class="divider"></div>
+    <div class="passage-box" id="passageBox">
+      <h3>课文一 · Bàn việc họp hành</h3>
+      <p class="scene">在办公室里，王一雪跟杨同乐在讨论工作。</p>
+      <p><span class="speaker">王一雪：</span>会议下午几点开始？</p>
+      <p><span class="speaker">杨同乐：</span>今天下午经理不在，不开会了。</p>
+      <p><span class="speaker">王一雪：</span>那什么时候开会？</p>
+      <p><span class="speaker">杨同乐：</span>后天上午十点，会议地点换到第一会议室。我正要给大家发邮件。</p>
+      <p><span class="speaker">王一雪：</span>开会的时候，我们用会议室的电脑还是自己的笔记本电脑？</p>
+      <p><span class="speaker">杨同乐：</span>会议室的电脑或者自己的电脑都可以。</p>
+      <p><span class="speaker">王一雪：</span>那到时候咱们早点儿过去，你帮我把电脑接好吧。</p>
+
+      <h3>课文二 · Chuẩn bị trước giờ họp</h3>
+      <p class="scene">在会议室，王一雪跟杨同乐在做会前准备。</p>
+      <p><span class="speaker">王一雪：</span>电脑接好了吗？</p>
+      <p><span class="speaker">杨同乐：</span>已经接好了，您开机看看有没有问题。</p>
+      <p><span class="speaker">王一雪：</span>现在什么都看不见。</p>
+      <p><span class="speaker">杨同乐：</span>我检查一下哪里出问题了……您再试一下。</p>
+      <p><span class="speaker">王一雪：</span>看见了，但是听不见声音。</p>
+      <p><span class="speaker">杨同乐：</span>现在呢？</p>
+      <p><span class="speaker">王一雪：</span>听得见声音，但是声音有点儿小，听不清楚。</p>
+      <p><span class="speaker">杨同乐：</span>看来我没办法解决这个问题，只能找别人来帮帮忙了。</p>
+
+      <h3>课文三 · Lo công việc không xong</h3>
+      <p class="scene">在办公室里，王一雪跟杨同乐在聊天儿。</p>
+      <p><span class="speaker">王一雪：</span>同乐，你看见老张了吗？</p>
+      <p><span class="speaker">杨同乐：</span>老张没来。他说家里有点儿事，所以请假了。</p>
+      <p><span class="speaker">王一雪：</span>好几个同事都休假了，开会前这么多工作我怕干不完。</p>
+      <p><span class="speaker">杨同乐：</span>十二点多了，咱们先去吃饭吧。吃完饭，我跟您一起把这些工作做完。</p>
+      <p><span class="speaker">王一雪：</span>你先去吃，我想再干一会儿。明天开会前要发到公司的邮箱里。</p>
+      <p><span class="speaker">杨同乐：</span>您没看到邮件吗？经理还没回来呢，下周才能开会。</p>
+      <p><span class="speaker">王一雪：</span>那不着急了。走，吃饭去。</p>
+
+      <h3>课文四 · Nhật ký của Nhất Tuyết</h3>
+      <p class="scene">在家里，王一雪在写日记。</p>
+      <p class="narrative">前几天，上海的同事来北京了。一起吃饭时，他们跟我说最近有不少同事去上海工作了，问我愿意不愿意也去上海。我是这样想的：现在丈夫和孩子都在北京，刘明的工作很忙，小雪和小明也还小，我去别的城市工作就要离开他们。虽然去上海可能会有更好的机会，但是对我来说，生活也很重要，我不愿意为工作或学习离开家人。</p>
+    </div>
+  </div>
+
+  <div class="section" id="ex-section">
+    <div class="section-title"><span class="num">03</span><h2>Bài tập từ vựng</h2><span class="zh-tag zh">生词练习 · 20 câu</span></div>
+    <div class="divider"></div>
+
+    <h3 class="zh-tag" style="font-size:15px;color:var(--office-deep);font-weight:700;margin:18px 0 10px;">A. Trắc nghiệm nghĩa từ (câu 1–4)</h3>
+    <div id="mcq1-4"></div>
+
+    <h3 class="zh-tag" style="font-size:15px;color:var(--office-deep);font-weight:700;margin:22px 0 10px;">B. Nối nghĩa (câu 5–8)</h3>
+    <div id="mcq5-8"></div>
+
+    <h3 class="zh-tag" style="font-size:15px;color:var(--office-deep);font-weight:700;margin:22px 0 10px;">C. Điền từ vào chỗ trống — dùng từ mới trong bài (câu 9–14)</h3>
+    <div id="mcq9-14"></div>
+
+    <h3 class="zh-tag" style="font-size:15px;color:var(--office-deep);font-weight:700;margin:22px 0 10px;">D. Dịch Việt → Trung (câu 15–17)</h3>
+    <div id="mcq15-17"></div>
+
+    <h3 class="zh-tag" style="font-size:15px;color:var(--office-deep);font-weight:700;margin:22px 0 10px;">E. Dịch Trung → Việt (câu 18–20)</h3>
+    <div id="mcq18-20"></div>
+  </div>
+
+  <div class="section" id="rc-section">
+    <div class="section-title"><span class="num">04</span><h2>Câu hỏi bài khóa</h2><span class="zh-tag zh">课文理解 · 10 câu</span></div>
+    <div class="divider"></div>
+
+    <h3 class="zh-tag" style="font-size:15px;color:var(--office-deep);font-weight:700;margin:18px 0 10px;">A. 选择题（第1–3题）</h3>
+    <div id="rc1-3"></div>
+
+    <h3 class="zh-tag" style="font-size:15px;color:var(--office-deep);font-weight:700;margin:22px 0 10px;">B. 对错题（第4–6题）</h3>
+    <div id="rc4-6"></div>
+
+    <h3 class="zh-tag" style="font-size:15px;color:var(--office-deep);font-weight:700;margin:22px 0 10px;">C. 简答题（第7–9题）</h3>
+    <div id="rc7-9"></div>
+
+    <h3 class="zh-tag" style="font-size:15px;color:var(--office-deep);font-weight:700;margin:22px 0 10px;">D. 综合题（第10题）</h3>
+    <div id="rc10"></div>
+  </div>
+
+  <div class="score-panel" id="scorePanel">
+    <div class="big" id="scoreBig">0/30</div>
+    <div class="sub-scores">
+      <div>Từ vựng: <span id="scoreVocab">0/20</span></div>
+      <div>Đọc hiểu: <span id="scoreRC">0/10</span></div>
+    </div>
+    <div class="msg" id="scoreMsg"></div>
+  </div>
+
+  <footer class="credit">看来我没办法解决这个问题 · HSK3 第十一课 — Phiếu ôn tập tự chấm điểm<span class="brand">TIẾNG TRUNG NHẬT MINH - 0399916256</span></footer>
+</div>
+
+<script>
+/* ============ DATA: VOCAB ============ */
+const vocabGroups = [
+ {title:'第一组', items:[
+  ["会议","huìyì","cuộc họp","会议下午几点开始？","Cuộc họp mấy giờ chiều bắt đầu?"],
+  ["经理","jīnglǐ","giám đốc, quản lý","今天下午经理不在。","Chiều nay giám đốc không có mặt."],
+  ["开会","kāihuì","họp","今天下午不开会了。","Chiều nay không họp nữa."],
+  ["后天","hòutiān","ngày kia","后天上午十点开会。","10 giờ sáng ngày kia họp."],
+  ["地点","dìdiǎn","địa điểm","会议地点换到第一会议室。","Địa điểm họp đổi sang phòng họp số một."],
+  ["室","shì","phòng","第一会议室。","Phòng họp số một."],
+  ["发","fā","gửi, phát","我正要给大家发邮件。","Tôi đang định gửi email cho mọi người."],
+  ["笔记本（电脑）","bǐjìběn (diànnǎo)","máy tính xách tay","用自己的笔记本电脑。","Dùng laptop của mình."],
+  ["或者","huòzhě","hoặc là","会议室的电脑或者自己的电脑都可以。","Máy tính phòng họp hoặc máy của mình đều được."]
+ ]},
+ {title:'第二组', items:[
+  ["声音","shēngyīn","âm thanh, tiếng","听得见声音，但是声音有点儿小。","Nghe thấy âm thanh, nhưng âm thanh hơi nhỏ."],
+  ["看来","kànlái","xem ra","看来我没办法解决这个问题。","Xem ra tôi không có cách nào giải quyết vấn đề này."],
+  ["办法","bànfǎ","cách, biện pháp","我没办法解决这个问题。","Tôi không có cách nào giải quyết vấn đề này."],
+  ["解决","jiějué","giải quyết","我没办法解决这个问题。","Tôi không có cách nào giải quyết vấn đề này."],
+  ["只能","zhǐnéng","chỉ có thể, đành phải","只能找别人来帮帮忙了。","Đành phải tìm người khác đến giúp."],
+  ["别人","biéren","người khác","找别人来帮帮忙。","Tìm người khác đến giúp."]
+ ]},
+ {title:'第三组', items:[
+  ["请假","qǐngjià","xin nghỉ phép","他说家里有点儿事，所以请假了。","Anh ấy nói nhà có chút việc nên xin nghỉ."],
+  ["同事","tóngshì","đồng nghiệp","好几个同事都休假了。","Mấy đồng nghiệp đều nghỉ phép rồi."],
+  ["休假","xiūjià","nghỉ phép, nghỉ lễ","好几个同事都休假了。","Mấy đồng nghiệp đều nghỉ phép rồi."],
+  ["怕","pà","sợ, e rằng","开会前这么多工作我怕干不完。","Trước họp nhiều việc thế này tôi e làm không xong."],
+  ["邮箱","yóuxiāng","hộp thư điện tử","要发到公司的邮箱里。","Phải gửi vào hộp thư của công ty."],
+  ["老张","Lǎo Zhāng","anh Trương (cách gọi thân mật)","老张没来。","Anh Trương không đến."]
+ ]},
+ {title:'第四组', items:[
+  ["愿意","yuànyì","bằng lòng, sẵn lòng","问我愿意不愿意也去上海。","Hỏi tôi có sẵn lòng cũng đi Thượng Hải không."],
+  ["城市","chéngshì","thành phố","我去别的城市工作就要离开他们。","Tôi đi thành phố khác làm việc thì phải rời xa họ."],
+  ["离开","líkāi","rời xa, rời khỏi","就要离开他们。","Sẽ phải rời xa họ."],
+  ["机会","jīhuì","cơ hội","去上海可能会有更好的机会。","Đi Thượng Hải có thể có cơ hội tốt hơn."],
+  ["生活","shēnghuó","cuộc sống","生活也很重要。","Cuộc sống cũng rất quan trọng."],
+  ["为","wèi","vì","我不愿意为工作或学习离开家人。","Tôi không muốn vì công việc hay học tập mà rời xa người nhà."],
+  ["或","huò","hoặc","为工作或学习。","Vì công việc hoặc học tập."]
+ ]}
+];
+
+const vocabContainer = document.getElementById('vocabContainer');
+vocabGroups.forEach(g=>{
+  const h = document.createElement('div');
+  h.className='vocab-group';
+  h.textContent = g.title;
+  vocabContainer.appendChild(h);
+  const grid = document.createElement('div');
+  grid.className='vocab-grid';
+  g.items.forEach(v=>{
+    const card = document.createElement('div');
+    card.className='vcard';
+    card.innerHTML = `
+      <div class="head"><span class="hanzi zh">${v[0]}</span><span class="pinyin">${v[1]}</span></div>
+      <div class="meaning">${v[2]}</div>
+      <div class="example"><span class="ex-zh zh">${v[3]}</span><span class="ex-vi">${v[4]}</span></div>`;
+    grid.appendChild(card);
+  });
+  vocabContainer.appendChild(grid);
+});
+
+/* ============ RECORDER (luyện khẩu ngữ) ============ */
+function buildRecorder(){
+  const wrap = document.createElement('div');
+  wrap.className='recorder-bar';
+  wrap.innerHTML = `
+    <button class="rec-btn" type="button">🎙️ Ghi âm đọc lại</button>
+    <span class="rec-status">Nhấn để ghi âm đoạn này.</span>
+    <audio class="rec-audio" controls style="display:none;"></audio>`;
+  const btn = wrap.querySelector('.rec-btn');
+  const status = wrap.querySelector('.rec-status');
+  const audioEl = wrap.querySelector('.rec-audio');
+  let mediaRecorder, chunks=[], stream, recording=false;
+  btn.addEventListener('click', async ()=>{
+    if(!recording){
+      if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+        status.textContent = 'Trình duyệt không hỗ trợ ghi âm.'; return;
+      }
+      try{ stream = await navigator.mediaDevices.getUserMedia({audio:true}); }
+      catch(e){ status.textContent = 'Không thể truy cập micro (hãy cấp quyền hoặc mở file qua máy chủ/https).'; return; }
+      chunks=[];
+      try{ mediaRecorder = new MediaRecorder(stream); }
+      catch(e){ status.textContent = 'Trình duyệt không hỗ trợ MediaRecorder.'; stream.getTracks().forEach(t=>t.stop()); return; }
+      mediaRecorder.ondataavailable = e=>{ if(e.data.size>0) chunks.push(e.data); };
+      mediaRecorder.onstop = ()=>{
+        const blob = new Blob(chunks, {type:'audio/webm'});
+        audioEl.src = URL.createObjectURL(blob);
+        audioEl.style.display='inline-block';
+        stream.getTracks().forEach(t=>t.stop());
+      };
+      mediaRecorder.start();
+      recording=true;
+      btn.textContent='⏹ Dừng ghi âm'; btn.classList.add('recording');
+      status.textContent='Đang ghi âm... hãy đọc to đoạn này.';
+    }else{
+      mediaRecorder.stop(); recording=false;
+      btn.textContent='🎙️ Ghi âm lại'; btn.classList.remove('recording');
+      status.textContent='Đã ghi xong — nhấn ▶ để nghe lại.';
+    }
+  });
+  return wrap;
+}
+(function insertRecorders(){
+  const box = document.getElementById('passageBox');
+  const heads = [...box.querySelectorAll('h3')];
+  heads.forEach((h,i)=>{
+    const nextHead = heads[i+1];
+    let anchor = h;
+    let cursor = h.nextElementSibling;
+    while(cursor && cursor !== nextHead){ anchor = cursor; cursor = cursor.nextElementSibling; }
+    anchor.insertAdjacentElement('afterend', buildRecorder());
+  });
+})();
+
+/* ============ DATA: VOCAB EXERCISES (Q1-Q20) ============ */
+const vocabQ = [
+ // A. Trắc nghiệm nghĩa từ
+ {q:'"解决" nghĩa là gì?', opts:['Giải quyết','Phát hiện','Quên','Hoãn lại'], ans:0},
+ {q:'"愿意" nghĩa là gì?', opts:['Bằng lòng, sẵn lòng','Phản đối','Lo lắng','Quên'], ans:0},
+ {q:'"休假" nghĩa là gì?', opts:['Nghỉ phép','Đi làm','Tăng ca','Thôi việc'], ans:0},
+ {q:'"机会" nghĩa là gì?', opts:['Cơ hội','Nguy hiểm','Kết quả','Nhiệm vụ'], ans:0},
+ // B. Nối nghĩa
+ {q:'"邮箱" tương ứng với nghĩa nào?', opts:['Hộp thư điện tử','Hộp quà','Tủ lạnh','Ví tiền'], ans:0},
+ {q:'"笔记本（电脑）" tương ứng với nghĩa nào?', opts:['Máy tính xách tay','Điện thoại','Máy ảnh','Tivi'], ans:0},
+ {q:'"地点" tương ứng với nghĩa nào?', opts:['Địa điểm','Thời gian','Nhân vật','Nội dung'], ans:0},
+ {q:'"后天" tương ứng với nghĩa nào?', opts:['Hôm qua','Ngày kia','Ngày mai','Hôm nay'], ans:1},
+ // C. Điền từ (6 câu)
+ {q:'会议室的电脑___自己的电脑都可以。', opts:['或者','所以','因为','但是'], ans:0, zh:true},
+ {q:'我正要给大家___邮件。', opts:['发','开','请','怕'], ans:0, zh:true},
+ {q:'___我没办法解决这个问题，只能找别人来帮帮忙了。', opts:['看来','或者','别人','生活'], ans:0, zh:true},
+ {q:'老张没来，他家里有事，所以___了。', opts:['请假','开会','解决','离开'], ans:0, zh:true},
+ {q:'开会前这么多工作，我___干不完。', opts:['怕','或','为','发'], ans:0, zh:true},
+ {q:'我不___为工作或学习离开家人。', opts:['愿意','声音','地点','城市'], ans:0, zh:true},
+ // D. Dịch Việt→Trung
+ {q:'"Chiều nay giám đốc không có mặt, không họp nữa."', opts:['今天下午经理不在，不开会了。','今天下午经理来开会。','今天晚上开会。','明天开会。'], ans:0, zhOpt:true},
+ {q:'"Nghe được âm thanh, nhưng âm thanh hơi nhỏ, nghe không rõ."', opts:['听得见声音，但是声音有点儿小，听不清楚。','什么都听不见。','声音很大。','看不见画面。'], ans:0, zhOpt:true},
+ {q:'"Tôi không muốn vì công việc hay học tập mà rời xa người nhà."', opts:['我不愿意为工作或学习离开家人。','我愿意离开家人去工作。','我想去上海工作。','家人不重要。'], ans:0, zhOpt:true},
+ // E. Dịch Trung→Việt
+ {q:'"会议地点换到第一会议室。"', opts:['Địa điểm họp đổi sang phòng họp số một.','Cuộc họp bị hủy.','Cuộc họp ở phòng thứ hai.','Cuộc họp dời sang tuần sau.'], ans:0, zh:true},
+ {q:'"吃完饭，我跟您一起把这些工作做完。"', opts:['Ăn xong, tôi cùng chị làm xong những việc này.','Tôi không muốn làm việc.','Ăn xong tôi đi về.','Chị tự làm đi.'], ans:0, zh:true},
+ {q:'"虽然去上海可能会有更好的机会，但是对我来说，生活也很重要。"', opts:['Tuy đi Thượng Hải có thể có cơ hội tốt hơn, nhưng đối với tôi, cuộc sống cũng rất quan trọng.','Đi Thượng Hải chắc chắn tốt hơn.','Tôi không quan tâm cuộc sống.','Tôi đã quyết định đi Thượng Hải.'], ans:0, zh:true}
+];
+
+/* ============ DATA: READING COMPREHENSION (chữ Hán) ============ */
+const rcMCQ = [
+ {q:'会议是什么时候开？', opts:['后天上午十点','今天下午','明天早上','下周三'], ans:0, zh:true, zhOpt:true},
+ {q:'电脑接好以后，一开始王一雪遇到了什么问题？', opts:['什么都看不见','声音太大','电脑没电','找不到会议室'], ans:0, zh:true, zhOpt:true},
+ {q:'老张为什么没来？', opts:['他生病了','他家里有点儿事，请假了','他去开会了','他离开公司了'], ans:1, zh:true, zhOpt:true}
+];
+const rcTF = [
+ {q:'会议室的电脑和自己的笔记本电脑都可以用。', ans:0},
+ {q:'杨同乐自己解决了声音太小的问题。', ans:1},
+ {q:'王一雪愿意为了工作去上海。', ans:1}
+];
+const rcShort = [
+ {q:'开会地点有什么变化？（请用越南语回答）', kw:['phong hop'], hint:'Địa điểm họp đổi sang phòng họp số một.', zh:true},
+ {q:'王一雪为什么怕干不完工作？（请用越南语回答）', kw:['nghi phep','xin nghi','dong nghiep'], hint:'Vì mấy đồng nghiệp nghỉ phép/xin nghỉ, mà trước buổi họp có nhiều việc.', zh:true},
+ {q:'王一雪为什么不愿意去上海工作？（请用越南语回答）', kw:['chong con','gia dinh','roi xa'], hint:'Chồng con đều ở Bắc Kinh, cô không muốn rời xa gia đình; cuộc sống cũng quan trọng.', zh:true}
+];
+
+function buildMCQ(container, list, prefix, startIndex){
+  list.forEach((item,i)=>{
+    const idx = startIndex+i;
+    const div = document.createElement('div');
+    div.className='qblock';
+    div.dataset.name = prefix+idx;
+    const qClass = item.zh ? 'qtext zhq' : 'qtext';
+    div.innerHTML = `<div class="${qClass}"><span class="qnum">Câu ${idx+1}.</span>${item.q}</div>
+      <div class="options"></div>`;
+    const optsWrap = div.querySelector('.options');
+    item.opts.forEach((o,oi)=>{
+      const lab = document.createElement('label');
+      lab.className='option';
+      const optClass = (item.zhOpt) ? 'otext zh' : 'otext';
+      lab.innerHTML = `<input type="radio" name="${prefix}${idx}" value="${oi}"><span class="${optClass}">${String.fromCharCode(65+oi)}. ${o}</span>`;
+      optsWrap.appendChild(lab);
+      lab.querySelector('input').addEventListener('change', ()=>{
+        optsWrap.querySelectorAll('.option').forEach(o=>o.classList.remove('chosen'));
+        lab.classList.add('chosen');
+        updateAnsweredCount();
+      });
+    });
+    div.innerHTML += `<div class="reveal"></div>`;
+    container.appendChild(div);
+  });
+}
+
+buildMCQ(document.getElementById('mcq1-4'), vocabQ.slice(0,4), 'q', 0);
+buildMCQ(document.getElementById('mcq5-8'), vocabQ.slice(4,8), 'q', 4);
+buildMCQ(document.getElementById('mcq9-14'), vocabQ.slice(8,14), 'q', 8);
+buildMCQ(document.getElementById('mcq15-17'), vocabQ.slice(14,17), 'q', 14);
+buildMCQ(document.getElementById('mcq18-20'), vocabQ.slice(17,20), 'q', 17);
+
+buildMCQ(document.getElementById('rc1-3'), rcMCQ, 'r', 0);
+buildMCQ(document.getElementById('rc4-6'), rcTF.map(t=>({q:t.q, opts:['对','错'], ans:t.ans, zh:true, zhOpt:true})), 'r', 3);
+
+function buildShort(container, list, prefix, startIndex){
+  list.forEach((item,i)=>{
+    const idx = startIndex+i;
+    const div = document.createElement('div');
+    div.className='qblock';
+    div.dataset.name = prefix+idx;
+    const qClass = item.zh ? 'qtext zhq' : 'qtext';
+    div.innerHTML = `<div class="${qClass}"><span class="qnum">Câu ${idx+1}.</span>${item.q}</div>
+      <input type="text" class="text-input" id="${prefix}${idx}" placeholder="Nhập câu trả lời...">
+      <div class="reveal"></div>`;
+    container.appendChild(div);
+    div.querySelector('input').addEventListener('input', updateAnsweredCount);
+  });
+}
+buildShort(document.getElementById('rc7-9'), rcShort, 'r', 6);
+buildShort(document.getElementById('rc10'), [{q:'读完课文后，请用越南语（2-3句话）说说如果有机会去别的城市工作，你愿意吗，为什么。', zh:true}], 'r', 9);
+
+/* ============ NORMALIZE (for lenient VN matching) ============ */
+function normalizeVN(str){
+  return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9\s]/g,'');
+}
+
+/* ============ ANSWERED COUNTER ============ */
+function updateAnsweredCount(){
+  let count=0;
+  document.querySelectorAll('.qblock').forEach(b=>{
+    const name=b.dataset.name;
+    const radios=document.querySelectorAll(`input[name="${name}"]`);
+    if(radios.length){ if([...radios].some(r=>r.checked)) count++; }
+    else{ const inp=b.querySelector('.text-input'); if(inp && inp.value.trim().length>0) count++; }
+  });
+  document.getElementById('answeredCount').textContent = `Đã trả lời: ${count}/30`;
+}
+updateAnsweredCount();
+
+/* ============ TIMER ============ */
+let timeLeft = 15*60;
+const timeDisplay=document.getElementById('timeDisplay');
+const progressFill=document.getElementById('progressFill');
+let timerInterval=null;
+let submitted=false;
+
+function renderTime(){
+  const m=Math.floor(timeLeft/60), s=timeLeft%60;
+  timeDisplay.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  const pct = (timeLeft/(15*60))*100;
+  progressFill.style.width = pct+'%';
+  if(timeLeft<=60){ progressFill.style.background='linear-gradient(90deg,#b23f33,#7c2a20)'; }
+  else if(timeLeft<=180){ progressFill.style.background='linear-gradient(90deg,var(--amber),#b23f33)'; }
+}
+function startTimer(){
+  renderTime();
+  timerInterval=setInterval(()=>{
+    timeLeft--;
+    renderTime();
+    if(timeLeft<=0){
+      clearInterval(timerInterval);
+      if(!submitted) gradeQuiz(true);
+    }
+  },1000);
+}
+startTimer();
+
+/* ============ GRADING ============ */
+function gradeMCQBlock(dataList, prefix, startIndex){
+  let correctCount=0;
+  dataList.forEach((item,i)=>{
+    const idx=startIndex+i;
+    const name=prefix+idx;
+    const block=document.querySelector(`.qblock[data-name="${name}"]`);
+    const radios=[...document.querySelectorAll(`input[name="${name}"]`)];
+    const chosen=radios.find(r=>r.checked);
+    const correctVal = item.ans;
+    const isCorrect = chosen && parseInt(chosen.value)===correctVal;
+    radios.forEach(r=>{
+      r.disabled=true;
+      const lab=r.closest('.option');
+      if(parseInt(r.value)===correctVal) lab.classList.add('ans-correct');
+      if(r===chosen && !isCorrect) lab.classList.add('ans-wrong');
+    });
+    block.classList.add(isCorrect?'graded-correct':'graded-wrong');
+    const reveal=block.querySelector('.reveal');
+    reveal.classList.add('show');
+    reveal.innerHTML = isCorrect ? '✅ Chính xác!' : `❌ Chưa đúng. Đáp án đúng: <b>${item.opts[correctVal]}</b>`;
+    if(isCorrect) correctCount++;
+  });
+  return correctCount;
+}
+
+function gradeShortBlock(list, prefix, startIndex, isSynthesis){
+  let correctCount=0;
+  list.forEach((item,i)=>{
+    const idx=startIndex+i;
+    const name=prefix+idx;
+    const block=document.querySelector(`.qblock[data-name="${name}"]`);
+    const inp=block.querySelector('.text-input');
+    inp.disabled=true;
+    const val=inp.value.trim();
+    let ok;
+    if(isSynthesis){ ok = val.length>=12; }
+    else{ const norm=normalizeVN(val); ok = item.kw.some(k=>norm.includes(normalizeVN(k))); }
+    block.classList.add(ok?'graded-correct':'graded-wrong');
+    inp.style.borderColor = ok? 'var(--ok)':'var(--wrong)';
+    const reveal=block.querySelector('.reveal');
+    reveal.classList.add('show');
+    reveal.innerHTML = ok
+      ? '✅ Câu trả lời hợp lý!'
+      : `❌ Chưa đủ ý. Gợi ý đáp án: <b>${item.hint || 'Hãy trả lời với ý đầy đủ hơn, dựa vào nội dung bài khóa.'}</b>`;
+    if(ok) correctCount++;
+  });
+  return correctCount;
+}
+
+document.getElementById('submitBtn').addEventListener('click', ()=>gradeQuiz(false));
+
+function gradeQuiz(auto){
+  if(submitted) return;
+  submitted=true;
+  clearInterval(timerInterval);
+  document.getElementById('submitBtn').style.display='none';
+  document.getElementById('resetBtn').style.display='inline-block';
+
+  let vocabScore=0;
+  vocabScore += gradeMCQBlock(vocabQ.slice(0,4), 'q', 0);
+  vocabScore += gradeMCQBlock(vocabQ.slice(4,8), 'q', 4);
+  vocabScore += gradeMCQBlock(vocabQ.slice(8,14), 'q', 8);
+  vocabScore += gradeMCQBlock(vocabQ.slice(14,17), 'q', 14);
+  vocabScore += gradeMCQBlock(vocabQ.slice(17,20), 'q', 17);
+
+  let rcScore=0;
+  rcScore += gradeMCQBlock(rcMCQ, 'r', 0);
+  rcScore += gradeMCQBlock(rcTF.map(t=>({q:t.q,opts:['对','错'],ans:t.ans})), 'r', 3);
+  rcScore += gradeShortBlock(rcShort, 'r', 6, false);
+  rcScore += gradeShortBlock([{q:''}], 'r', 9, true);
+
+  const total = vocabScore+rcScore;
+  document.getElementById('scoreVocab').textContent = `${vocabScore}/20`;
+  document.getElementById('scoreRC').textContent = `${rcScore}/10`;
+  document.getElementById('scoreBig').textContent = `${total}/30`;
+  let msg;
+  if(auto) msg = '⏰ Hết giờ! Bài đã được tự động nộp. ';
+  else msg = '';
+  if(total>=27) msg += 'Xuất sắc! Bạn nắm rất vững bài 11. 🌟';
+  else if(total>=21) msg += 'Khá tốt! Chỉ cần ôn thêm một vài từ nữa. 👍';
+  else if(total>=15) msg += 'Ổn, nhưng nên ôn lại phần từ vựng và bài khóa. 📖';
+  else msg += 'Cần cố gắng hơn — hãy đọc lại bài khóa và học thêm từ vựng nhé! 💪';
+  document.getElementById('scoreMsg').textContent = msg;
+  document.getElementById('scorePanel').classList.add('show');
+  document.getElementById('scorePanel').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+/* ============ RESET ============ */
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  location.reload();
+});
+</script>
+</body>
+</html>
